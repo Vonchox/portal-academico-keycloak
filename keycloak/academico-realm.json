@@ -1,0 +1,72 @@
+{
+  "realm": "academico",
+  "enabled": true,
+  "displayName": "Portal Académico",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["es", "en"],
+  "defaultLocale": "es",
+  "roles": {
+    "realm": [
+      {"name": "estudiante", "description": "Accede al material del curso"},
+      {"name": "coordinador", "description": "Accede al reporte de seguimiento"}
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "portal-academico",
+      "name": "Portal Académico",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${OIDC_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:${APP_PORT}/oidc/callback"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:${APP_PORT}/sesion-cerrada"
+      },
+      "protocolMappers": [
+        {
+          "name": "Roles del portal",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "portal_roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "estudiante",
+      "firstName": "Ana",
+      "lastName": "Vega",
+      "email": "estudiante@example.test",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [{"type": "password", "value": "EstudianteDemo2026!", "temporary": false}],
+      "realmRoles": ["estudiante"]
+    },
+    {
+      "username": "coordinador",
+      "firstName": "Mateo",
+      "lastName": "Ruiz",
+      "email": "coordinador@example.test",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [{"type": "password", "value": "CoordinadorDemo2026!", "temporary": false}],
+      "realmRoles": ["estudiante", "coordinador"]
+    }
+  ]
+}

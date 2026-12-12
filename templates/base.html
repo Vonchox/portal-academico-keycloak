@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Portal Académico{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+<body>
+  {% if g.user %}<a class="skip" href="#contenido">Saltar al contenido</a>{% endif %}
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        Portal Académico
+      </a>
+      {% if g.user %}
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="{{ url_for('panel') }}" {% if request.endpoint == 'panel' %}aria-current="page"{% endif %}>Mi panel</a></li>
+          {% if 'coordinador' in g.user.roles %}
+          <li><a href="{{ url_for('coordination') }}" {% if request.endpoint == 'coordination' %}aria-current="page"{% endif %}>Coordinación</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+      <form action="{{ url_for('sign_out') }}" method="post">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button class="button secondary" type="submit">Cerrar sesión</button>
+      </form>
+      {% endif %}
+    </div>
+  </header>
+  <main class="wrap content" id="contenido" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Portal Académico</span>
+      <span>Aplicaciones Distribuidas</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Coordinación · Portal Académico{% endblock %}
+{% block content %}
+  <div class="section-heading">
+    <p class="eyebrow">Coordinación</p>
+    <h1>Reporte de seguimiento</h1>
+    <p class="intro">Este reporte de ejemplo está disponible para el rol Coordinador.</p>
+  </div>
+  <div class="panel-grid">
+    <article class="card">
+      <h2>Estado de las entregas</h2>
+      <div class="table-wrap">
+        <table aria-label="Estado de las entregas">
+          <thead><tr><th scope="col">Actividad</th><th scope="col">Entregadas</th><th scope="col">Pendientes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Investigación de herramientas</th><td>18</td><td>2</td></tr>
+            <tr><th scope="row">Integración de autenticación</th><td>15</td><td>5</td></tr>
+            <tr><th scope="row">Documentación y evidencias</th><td>12</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+    <aside class="card account">
+      <div class="avatar" aria-hidden="true">{{ g.user.name[0] | upper }}</div>
+      <h2>Acceso autorizado</h2>
+      <p>{{ g.user.name }}</p>
+      <dl><dt>Rol activo</dt><dd>Coordinador</dd></dl>
+    </aside>
+  </div>
+{% endblock %}

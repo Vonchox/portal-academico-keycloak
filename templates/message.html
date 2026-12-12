@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Acceso denegado' if kind == 'forbidden' else 'Error de inicio de sesión' }} · Portal Académico{% endblock %}
+{% block content %}
+  <section class="card message">
+    {% if kind == 'forbidden' %}
+    <p class="eyebrow">Error 403</p>
+    <h1>Acceso denegado</h1>
+    <p class="intro">El reporte de seguimiento requiere el rol Coordinador.</p>
+    <a class="button primary" href="{{ url_for('panel') }}">Volver a mi panel</a>
+    {% else %}
+    <h1>No se pudo iniciar sesión</h1>
+    <p class="intro">Vuelve al portal para comenzar un nuevo inicio de sesión.</p>
+    <a class="button primary" href="{{ url_for('home') }}">Volver al inicio</a>
+    {% endif %}
+  </section>
+{% endblock %}

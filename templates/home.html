@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if closed %}
+  <p class="notice" role="status">Tu sesión se cerró correctamente.</p>
+  {% endif %}
+  <section class="hero" aria-labelledby="bienvenida">
+    <div class="hero-copy">
+      <p class="eyebrow">Aplicaciones Distribuidas</p>
+      <h1 id="bienvenida">Tu espacio de trabajo académico</h1>
+      <p class="intro">Consulta el material de la práctica y accede a las actividades disponibles según tu rol.</p>
+      {% if g.user %}
+      <a class="button primary" href="{{ url_for('panel') }}">Abrir mi panel <span aria-hidden="true">↗</span></a>
+      {% else %}
+      <a class="button primary" href="{{ url_for('sign_in') }}">Iniciar sesión <span aria-hidden="true">↗</span></a>
+      <p class="fineprint">El inicio de sesión se realiza en Keycloak.</p>
+      {% endif %}
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-grid"></div>
+      <div class="art-circle"></div>
+      <div class="art-card art-back"></div>
+      <div class="art-card art-front"><b></b><i></i><i></i><i></i></div>
+    </div>
+  </section>
+{% endblock %}
