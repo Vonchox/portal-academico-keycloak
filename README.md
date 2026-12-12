@@ -1,6 +1,6 @@
 # Portal Académico
 
-Portal de demostración para la asignatura de Aplicaciones Distribuidas, con inicio y cierre de sesión en Keycloak, un panel privado con material de la práctica y un reporte de seguimiento reservado para el rol de coordinador.
+Portal de demostración con inicio y cierre de sesión en Keycloak, un panel privado con material de la práctica y un reporte de seguimiento reservado para el rol de coordinador.
 
 ## Tecnologías
 
